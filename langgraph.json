@@ -2,7 +2,8 @@
   "dependencies": ["."],
   "graphs": {
     "agentic_rag": "./graphs/rag_graph.py:graph",
-    "agentic_sql": "./graphs/sql_graph.py:graph"
+    "agentic_sql": "./graphs/sql_graph.py:graph",
+    "financial_analyzer": "./graphs/fa_graph.py:graph"
   },
   "env": ".env",
   "python_version": "3.11"

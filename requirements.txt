@@ -11,3 +11,7 @@ openai
 azure.identity
 ipython
 pydantic
+fastmcp
+langchain-mcp-adapters
+
+lxml

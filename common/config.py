@@ -28,4 +28,7 @@ embeddings = AzureOpenAIEmbeddings(
     azure_deployment=os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT_NAME"],
     openai_api_version=os.environ["AZURE_OPENAI_EMBEDDING_API_VERSION"],
     azure_ad_token_provider=token_provider,
+    # Tame 429s from rate-limited embedding deployments.
+    max_retries=8,
+    chunk_size=16,  # batch size per embeddings request
 )

@@ -15,8 +15,8 @@ URLS = [
 ]
 
 
-def _build_retriever():
-    docs = [WebBaseLoader(url).load() for url in URLS]
+def _build_retriever(urls: list[str]):
+    docs = [WebBaseLoader(url).load() for url in urls]
     docs_list = [item for sublist in docs for item in sublist]
 
     text_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
@@ -29,12 +29,23 @@ def _build_retriever():
     )
     return vectorstore.as_retriever()
 
+def _build_retriever_from_parquet(datapath: str):
 
-_retriever = _build_retriever()
+    # TODO: implement
+    return 
+
+_retriever = _build_retriever(URLS)
 
 
 @tool
 def retriever_tool(query: str) -> str:
     """Search and return information about Lilian Weng blog posts."""
     docs = _retriever.invoke(query)
+    return "\n\n".join(doc.page_content for doc in docs)
+
+@tool
+def retrieve_filings(datapath: str, query:str) -> str:
+    """Retrieve filing from the datapath"""
+    retriever = _build_retriever_from_parquet(datapath)
+    docs = retriever.invoke(query)
     return "\n\n".join(doc.page_content for doc in docs)
