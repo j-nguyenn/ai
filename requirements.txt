@@ -15,3 +15,9 @@ fastmcp
 langchain-mcp-adapters
 
 lxml
+httpx
+pymupdf
+# Optional ingestion extras (install on demand):
+# azure-ai-documentintelligence   # scanned-PDF OCR fallback
+# azure-storage-blob              # --blob loader
+# azure-search-documents          # AzureAISearchSink
